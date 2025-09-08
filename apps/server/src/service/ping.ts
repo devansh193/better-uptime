@@ -1,8 +1,8 @@
-import type { PingMonitor } from "@/db/schema/ping-monitor-config";
+import type { pingMonitor } from "@/db/schema/ping-monitor-config";
 import { TRPCError } from "@trpc/server";
 import ping from "ping";
 
-export async function requestPing(config: PingMonitor) {
+export async function requestPing(config: pingMonitor) {
   if (!config.hostname || !config.monitorId) {
     throw new TRPCError({
       code: "NOT_FOUND",

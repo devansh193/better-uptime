@@ -33,6 +33,7 @@ export async function requestHttp(monitor: httpMonitor) {
       responseTime: response.timings.phases.total || 0,
       payload: payload,
     };
+    console.log(httpResponse);
     return httpResponse;
   } catch (error) {
     console.log(error);

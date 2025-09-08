@@ -2,7 +2,23 @@ import type { MonitorJob } from "@/types";
 import { Queue } from "bullmq";
 import IORedis from "ioredis";
 
-const connection = new IORedis();
+const connection = new IORedis({
+  maxRetriesPerRequest: null,
+  lazyConnect: true,
+});
+
+connection.on("connect", () => {
+  console.log("Scheduler: Connected to Redis");
+});
+
+connection.on("error", (error) => {
+  console.error("Scheduler: Redis connection error:", error.message);
+});
+
+connection.on("reconnecting", () => {
+  console.log("Scheduler: Reconnecting to Redis...");
+});
+
 const queue = new Queue("monitor", { connection });
 
 export async function addMonitorJob(job: MonitorJob) {

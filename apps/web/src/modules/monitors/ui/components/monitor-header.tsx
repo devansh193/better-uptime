@@ -1,27 +1,28 @@
+"use client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { SearchIcon } from "lucide-react";
+import { useSession } from "@/lib/auth-client";
 import Link from "next/link";
 
 export const MonitorHeader = () => {
+  const { data: session } = useSession();
   return (
     <div className="flex w-full flex-col">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-x-2">
-          <h1 className="hidden text-xl font-medium md:block">Monitors</h1>
-        </div>
-        <div className="flex items-center gap-x-2">
-          <div className="relative">
-            <span className="text-muted-foreground pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-              <SearchIcon className="size-4" />
-            </span>
-            <Input
-              placeholder="Search"
-              className="placeholder:text-muted-foreground pl-9"
-            />
+        <div className="flex flex-col gap-y-1">
+          <div className="flex items-center gap-x-1">
+            <h1 className="hidden text-xl md:block text-neutral-400">
+              Hey there,
+            </h1>
+            <h1 className=" text-xl">{session?.user.name}</h1>
           </div>
-          <Link href="/monitors/new">
-            <Button variant={"secondary"} className="mt-1">
+          <p className="text-sm text-neutral-400">
+            Welcome back! Here you can manage your monitors, track uptime, and
+            keep everything running smoothly.
+          </p>
+        </div>
+        <div>
+          <Link href={"/monitors/new"}>
+            <Button className="hover:cursor-pointer" size={"sm"}>
               Add Monitor
             </Button>
           </Link>

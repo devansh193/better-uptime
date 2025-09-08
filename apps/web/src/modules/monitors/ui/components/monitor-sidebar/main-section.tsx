@@ -74,8 +74,8 @@ export const MainSection = () => {
                   href={{ pathname: item.url }}
                   className="flex w-full items-center gap-2 text-sm"
                 >
-                  <item.icon className="text-muted-foreground h-5 w-5" />
-                  <span className="text-[15px]">{item.title}</span>
+                  <item.icon className="text-muted-foreground" />
+                  <span className="text-[16px]">{item.title}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

@@ -36,7 +36,9 @@ export const MonitorSidebar = () => {
           </div>
           <MainSection />
         </div>
-        <UserSection />
+        <div className="p-2">
+          <UserSection />
+        </div>
       </SidebarContent>
     </Sidebar>
   );
