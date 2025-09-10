@@ -40,19 +40,17 @@ export const createMonitorInput = z.discriminatedUnion("monitorType", [
 interface BaseMonitorJob {
   name: string;
   interval: number;
+  type: "http" | "ping" | "port" | "pagespeed" | "hardware" | "docker" | "game";
 }
 
 export interface HttpMonitorJob extends BaseMonitorJob {
-  type: "http";
-  data: Omit<httpMonitor, "monitorId">;
+  data: httpMonitor;
 }
 export interface PingMonitorJob extends BaseMonitorJob {
-  type: "ping";
-  data: Omit<pingMonitor, "monitorId">;
+  data: pingMonitor;
 }
 export interface PortMonitorJob extends BaseMonitorJob {
-  type: "port";
-  data: Omit<portMonitor, "monitorId">;
+  data: portMonitor;
 }
 
 export type MonitorJob = HttpMonitorJob | PingMonitorJob | PortMonitorJob;

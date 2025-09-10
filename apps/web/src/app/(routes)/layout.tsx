@@ -1,4 +1,4 @@
-import { MonitorLayout } from "@/modules/monitors/ui/layout";
+import { RouteLayout } from "@/modules/common-routes/layout";
 import React from "react";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 const Layout = ({ children }: Props) => {
   return (
     <div>
-      <MonitorLayout>{children}</MonitorLayout>
+      <RouteLayout>{children}</RouteLayout>
     </div>
   );
 };

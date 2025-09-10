@@ -1,0 +1,35 @@
+import { MonitorSidebar } from "../../monitors/ui/components/monitor-sidebar";
+import { MonitorNavbar } from "../../monitors/ui/components/monitor-navbar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+
+interface Props {
+  children: React.ReactNode;
+}
+
+export const RouteLayout = ({ children }: Props) => {
+  return (
+    <SidebarProvider
+      style={
+        {
+          "--sidebar-width": "calc(var(--spacing) * 72)",
+        } as React.CSSProperties
+      }
+    >
+      <SidebarInset>
+        <div className="bg-sidebar w-full h-screen overflow-hidden fixed inset-0">
+          <div className="flex h-full">
+            <div>
+              <MonitorSidebar />
+            </div>
+            <main className="bg-background flex-1 flex flex-col overflow-hidden">
+              <div className="flex-shrink-0">
+                <MonitorNavbar />
+              </div>
+              <div className="flex-1 overflow-y-auto">{children}</div>
+            </main>
+          </div>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+};

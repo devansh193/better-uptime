@@ -9,6 +9,7 @@ import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import z from "zod";
+import { createMonitorJob } from "./create-monitor-job";
 
 export const monitorRouter = router({
   getActive: protectedProcedure.query(async ({ ctx }) => {
@@ -60,7 +61,6 @@ export const monitorRouter = router({
     .mutation(async ({ ctx, input }) => {
       try {
         const { id: userId } = ctx.user;
-
         const [newMonitor] = await db
           .insert(monitor)
           .values({
@@ -72,8 +72,7 @@ export const monitorRouter = router({
             isActive: true,
           })
           .returning();
-
-        let configInsert;
+        let config;
         switch (input.monitorType) {
           case "http":
             if (!input.url) {
@@ -82,14 +81,18 @@ export const monitorRouter = router({
                 message: "URL is required for HTTP monitor",
               });
             }
-            configInsert = db.insert(httpMonitorConfig).values({
-              monitorId: newMonitor.id,
-              url: input.url,
-              ignoreTlsError: input.ignoreTlsError,
-              jsonPath: input.jsonPath,
-              expectedValue: input.expectedValue,
-              matchMethod: input.matchMethod,
-            });
+            const [httpConfig] = await db
+              .insert(httpMonitorConfig)
+              .values({
+                monitorId: newMonitor.id,
+                url: input.url,
+                ignoreTlsError: input.ignoreTlsError,
+                jsonPath: input.jsonPath,
+                expectedValue: input.expectedValue,
+                matchMethod: input.matchMethod,
+              })
+              .returning();
+            config = httpConfig;
             break;
 
           case "ping":
@@ -99,14 +102,18 @@ export const monitorRouter = router({
                 message: "Hostname is required for Ping monitor",
               });
             }
-            configInsert = db.insert(pingMonitorConfig).values({
-              monitorId: newMonitor.id,
-              hostname: input.hostname,
-              packetCount: input.packetCount,
-              timeoutSeconds: input.timeoutSeconds,
-              responseTimeThresholdMs: input.responseTimeThresholdMs,
-              packetLossThresholdPercent: input.packetLossThresholdPercent,
-            });
+            const [pingConfig] = await db
+              .insert(pingMonitorConfig)
+              .values({
+                monitorId: newMonitor.id,
+                hostname: input.hostname,
+                packetCount: input.packetCount,
+                timeoutSeconds: input.timeoutSeconds,
+                responseTimeThresholdMs: input.responseTimeThresholdMs,
+                packetLossThresholdPercent: input.packetLossThresholdPercent,
+              })
+              .returning();
+            config = pingConfig;
             break;
 
           case "port":
@@ -116,11 +123,15 @@ export const monitorRouter = router({
                 message: "Host is required for Port monitor",
               });
             }
-            configInsert = db.insert(portMonitorConfig).values({
-              monitorId: newMonitor.id,
-              host: input.host,
-              port: input.port,
-            });
+            const [portConfig] = await db
+              .insert(portMonitorConfig)
+              .values({
+                monitorId: newMonitor.id,
+                host: input.host,
+                port: input.port,
+              })
+              .returning();
+            config = portConfig;
             break;
 
           default:
@@ -130,79 +141,13 @@ export const monitorRouter = router({
             });
         }
 
-        await Promise.all([configInsert]);
-
-        let monitorJob: MonitorJob;
-        const baseJob = {
-          name: newMonitor.name,
-          interval: newMonitor.intervalSeconds * 1000,
-        };
-
-        switch (input.monitorType) {
-          case "http":
-            const [httpConfig] = await db
-              .select()
-              .from(httpMonitorConfig)
-              .where(eq(httpMonitorConfig.monitorId, newMonitor.id));
-            if (httpConfig) {
-              const { monitorId, ...httpData } = httpConfig;
-              monitorJob = {
-                ...baseJob,
-                type: "http" as const,
-                data: httpData,
-              };
-            } else {
-              throw new TRPCError({
-                code: "INTERNAL_SERVER_ERROR",
-                message: "Failed to fetch HTTP monitor config",
-              });
-            }
-            break;
-          case "ping":
-            const [pingConfig] = await db
-              .select()
-              .from(pingMonitorConfig)
-              .where(eq(pingMonitorConfig.monitorId, newMonitor.id));
-            if (pingConfig) {
-              const { monitorId, ...pingData } = pingConfig;
-              monitorJob = {
-                ...baseJob,
-                type: "ping" as const,
-                data: pingData,
-              };
-            } else {
-              throw new TRPCError({
-                code: "INTERNAL_SERVER_ERROR",
-                message: "Failed to fetch Ping monitor config",
-              });
-            }
-            break;
-          case "port":
-            const [portConfig] = await db
-              .select()
-              .from(portMonitorConfig)
-              .where(eq(portMonitorConfig.monitorId, newMonitor.id));
-            if (portConfig) {
-              const { monitorId, ...portData } = portConfig;
-              monitorJob = {
-                ...baseJob,
-                type: "port" as const,
-                data: portData,
-              };
-            } else {
-              throw new TRPCError({
-                code: "INTERNAL_SERVER_ERROR",
-                message: "Failed to fetch Port monitor config",
-              });
-            }
-            break;
-          default:
-            throw new TRPCError({
-              code: "METHOD_NOT_SUPPORTED",
-              message: "Unsupported monitor type",
-            });
-        }
-        await addMonitorJob(monitorJob);
+        const monitorJob = createMonitorJob(
+          newMonitor,
+          newMonitor.monitorType,
+          config
+        );
+        const addJob = await addMonitorJob(monitorJob);
+        console.log(addJob);
         return newMonitor;
       } catch (error) {
         console.error("Monitor creation error:", error);

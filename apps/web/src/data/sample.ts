@@ -1,6 +1,4 @@
-import { MonitorDataTable } from "./table";
-
-const monitorData = [
+export const monitorData = [
   {
     id: 1,
     name: "API Server",
@@ -124,11 +122,3 @@ const monitorData = [
     type: "Bind",
   },
 ];
-
-export const MonitorTable = () => {
-  const typedMonitorData = monitorData.map((item) => ({
-    ...item,
-    status: item.status as "UP" | "DOWN",
-  }));
-  return <MonitorDataTable data={typedMonitorData} />;
-};

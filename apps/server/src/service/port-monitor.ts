@@ -9,86 +9,67 @@ export async function requestPort(config: portMonitor): Promise<{
   responseTime: number;
   error?: string;
 }> {
-  if (!config.host || !config.port) {
+  const host = config.host.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  const { port } = config;
+
+  if (!host || !port) {
     throw new TRPCError({
       code: "BAD_REQUEST",
       message: "Host and port are required.",
     });
   }
 
+  const startTime = Date.now();
+  const timeout = 5000;
+
   return new Promise((resolve) => {
-    const startTime = Date.now();
     const socket = new net.Socket();
+    let resolved = false;
 
-    const timeout = 5000; // 5 second timeout
-    let isResolved = false;
-
-    const cleanup = () => {
-      if (!isResolved) {
-        isResolved = true;
-        socket.destroy();
-      }
+    const resolveOnce = (result: {
+      host: string;
+      port: number;
+      isOpen: boolean;
+      responseTime: number;
+      error?: string;
+    }) => {
+      if (resolved) return;
+      resolved = true;
+      socket.destroy();
+      resolve(result);
     };
+
+    const getResponseTime = () => Date.now() - startTime;
+    const baseResult = { host, port };
 
     socket.setTimeout(timeout);
 
     socket.on("connect", () => {
-      if (!isResolved) {
-        isResolved = true;
-        const responseTime = Date.now() - startTime;
-        socket.destroy();
-        resolve({
-          host: config.host,
-          port: config.port,
-          isOpen: true,
-          responseTime,
-        });
-      }
+      resolveOnce({
+        ...baseResult,
+        isOpen: true,
+        responseTime: getResponseTime(),
+      });
     });
 
     socket.on("timeout", () => {
-      if (!isResolved) {
-        isResolved = true;
-        socket.destroy();
-        resolve({
-          host: config.host,
-          port: config.port,
-          isOpen: false,
-          responseTime: timeout,
-          error: "Connection timeout",
-        });
-      }
+      resolveOnce({
+        ...baseResult,
+        isOpen: false,
+        responseTime: timeout,
+        error: "Connection timeout",
+      });
     });
 
     socket.on("error", (error) => {
-      if (!isResolved) {
-        isResolved = true;
-        const responseTime = Date.now() - startTime;
-        socket.destroy();
-        resolve({
-          host: config.host,
-          port: config.port,
-          isOpen: false,
-          responseTime,
-          error: error.message,
-        });
-      }
+      resolveOnce({
+        ...baseResult,
+        isOpen: false,
+        responseTime: getResponseTime(),
+        error: error.message,
+      });
     });
 
-    try {
-      socket.connect(config.port, config.host);
-    } catch (error) {
-      if (!isResolved) {
-        isResolved = true;
-        const responseTime = Date.now() - startTime;
-        resolve({
-          host: config.host,
-          port: config.port,
-          isOpen: false,
-          responseTime,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
+    socket.connect(port, host);
   });
 }

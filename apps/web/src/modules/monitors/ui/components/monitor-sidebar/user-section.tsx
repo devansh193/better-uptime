@@ -35,7 +35,18 @@ export const UserSection = () => {
               <Avatar className="h-8 w-8 rounded-lg grayscale">
                 <AvatarImage src={session?.user.image!} />
                 <AvatarFallback className="rounded-lg">
-                  {session?.user.name.charAt(0)}
+                  {session?.user?.name &&
+                    session.user.name
+                      .trim()
+                      .split(/\s+/)
+                      .reduce(
+                        (acc, part, idx, arr) =>
+                          idx === 0 || idx === arr.length - 1
+                            ? acc + part[0]
+                            : acc,
+                        ""
+                      )
+                      .toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
@@ -62,7 +73,20 @@ export const UserSection = () => {
                     src={session?.user.image!}
                     alt={session?.user.name}
                   />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarFallback className="rounded-lg">
+                    {session?.user?.name &&
+                      session.user.name
+                        .trim()
+                        .split(/\s+/)
+                        .reduce(
+                          (acc, part, idx, arr) =>
+                            idx === 0 || idx === arr.length - 1
+                              ? acc + part[0]
+                              : acc,
+                          ""
+                        )
+                        .toUpperCase()}
+                  </AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">

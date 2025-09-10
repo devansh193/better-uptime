@@ -11,7 +11,7 @@ export const MonitorContent = () => {
   const { data: session, isPending } = useSession();
 
   if (isPending) {
-    return <Skeleton className="h-64 w-full" />;
+    return <MonitorContentSkeleton />;
   }
 
   if (!session) {
@@ -39,4 +39,20 @@ export const MonitorContent = () => {
       </div>
     );
   }
+};
+
+const MonitorContentSkeleton = () => {
+  return (
+    <div className="flex flex-col space-y-4">
+      <div className="grid grid-cols-3 gap-4">
+        <Skeleton className="w-full h-32 animate-pulse" />
+        <Skeleton className="w-full h-32 animate-pulse" />
+        <Skeleton className="w-full h-32 animate-pulse" />
+      </div>
+      <h1 className="text-xl text-neutral-400">Monitors</h1>
+      <div>
+        <Skeleton className="w-full h-120 animate-pulse" />
+      </div>
+    </div>
+  );
 };

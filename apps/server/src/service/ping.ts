@@ -14,7 +14,7 @@ export async function requestPing(config: pingMonitor) {
       timeout: config.timeoutSeconds,
       extra: ["-c", config.packetCount.toString()],
     });
-    console.log(result);
+    console.log(result.alive);
     return result;
   } catch (error) {
     console.log(error);

@@ -6,9 +6,11 @@ import { LoadingScreen } from "@/modules/home/components/loading-screen";
 
 export const MonitorView = () => {
   return (
-    <div className="mb-10 flex flex-col gap-y-6 px-4 pt-2.5">
-      <div className="flex w-full flex-col gap-y-4">
+    <div className="@container/main h-full flex flex-col">
+      <div className="flex-shrink-0 px-4 pt-4 pb-2">
         <MonitorHeader />
+      </div>
+      <div className="flex-1 px-4 pb-4 min-h-0">
         <ErrorBoundary fallback={<MonitorError />}>
           <Suspense fallback={<LoadingScreen />}>
             <MonitorContent />

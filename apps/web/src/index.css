@@ -17,6 +17,25 @@ body {
   }
 }
 
+.fixed {
+  transform: translateZ(0);
+}
+
+img,
+video,
+iframe {
+  height: auto;
+  max-width: 100%;
+}
+
+table {
+  table-layout: fixed;
+}
+body {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0a0a0a;

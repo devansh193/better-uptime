@@ -8,7 +8,7 @@ export const SignInView = () => {
   const handleLoginWithGoogle = async () => {
     await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: "/monitors",
     });
   };
   return (

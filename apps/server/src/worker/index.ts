@@ -45,6 +45,7 @@ const worker = new Worker(
       case "port":
         {
           const portRequest = await requestPort(data);
+          console.log(portRequest);
           result = portRequest ? JSON.stringify(portRequest) : "";
         }
         break;

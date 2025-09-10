@@ -8,10 +8,12 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import {
-  LogsIcon,
+  ServerIcon,
   SettingsIcon,
-  ChartNoAxesColumnIncreasingIcon,
   ActivityIcon,
+  GlobeIcon,
+  CircleGaugeIcon,
+  RadioIcon,
 } from "lucide-react";
 
 import { usePathname } from "next/navigation";
@@ -22,19 +24,32 @@ const items = [
   {
     title: "Monitors",
     url: "/monitors",
+    icon: GlobeIcon,
+    auth: true,
+  },
+
+  {
+    title: "Ping",
+    url: "/ping",
     icon: ActivityIcon,
     auth: true,
   },
   {
-    title: "Logs",
-    url: "/logs",
-    icon: LogsIcon,
+    title: "Infrastructure",
+    url: "/infra",
+    icon: ServerIcon,
     auth: true,
   },
   {
-    title: "Analytics",
-    url: "/analytics",
-    icon: ChartNoAxesColumnIncreasingIcon,
+    title: "Pagespeed",
+    url: "/page-speed",
+    icon: CircleGaugeIcon,
+    auth: true,
+  },
+  {
+    title: "Status pages",
+    url: "/status-page",
+    icon: RadioIcon,
     auth: false,
   },
   {
