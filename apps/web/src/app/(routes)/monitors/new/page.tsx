@@ -1,4 +1,4 @@
-import { MonitorRegister } from "@/modules/monitors/ui/components/monitor-register";
+import { MonitorRegister } from "@/modules/monitors/components/ui/monitor-register";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

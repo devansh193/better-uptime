@@ -12,6 +12,39 @@ import z from "zod";
 import { createMonitorJob } from "./create-monitor-job";
 
 export const monitorRouter = router({
+  getType: protectedProcedure
+    .input(
+      z.object({
+        type: z.enum([
+          "http",
+          "ping",
+          "port",
+          "pagespeed",
+          "hardware",
+          "docker",
+          "game",
+        ]),
+      })
+    )
+    .query(async ({ input, ctx }) => {
+      const { id: userId } = ctx.user;
+      const this_monitor = await db
+        .select()
+        .from(monitor)
+        .where(
+          and(
+            eq(monitor.userId, userId),
+            eq(monitor.monitorType, input.type as any)
+          )
+        );
+      if (!this_monitor) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: `No ${input.type} monitor found.`,
+        });
+      }
+      return this_monitor;
+    }),
   getActive: protectedProcedure.query(async ({ ctx }) => {
     const { id: userId } = ctx.user;
     const activeMonitors = await db

@@ -6,7 +6,7 @@ import Link from "next/link";
 export const MonitorHeader = () => {
   const { data: session } = useSession();
   return (
-    <div className="flex w-full flex-col">
+    <div className="w-full">
       <div className="flex items-center justify-between">
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center gap-x-1">
@@ -23,7 +23,7 @@ export const MonitorHeader = () => {
         <div>
           <Link href={"/monitors/new"}>
             <Button className="hover:cursor-pointer" size={"sm"}>
-              Add Monitor
+              Create monitor
             </Button>
           </Link>
         </div>

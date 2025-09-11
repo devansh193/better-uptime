@@ -1,5 +1,5 @@
-import { MonitorSidebar } from "../../monitors/ui/components/monitor-sidebar";
-import { MonitorNavbar } from "../../monitors/ui/components/monitor-navbar";
+import { MonitorSidebar } from "../../monitors/components/ui/monitor-sidebar";
+import { MonitorNavbar } from "../../monitors/components/ui/monitor-navbar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 interface Props {

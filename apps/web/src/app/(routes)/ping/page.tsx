@@ -1,8 +1,15 @@
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { PingView } from "@/modules/ping/views/ping-view";
+import { queryClient, trpc } from "@/utils/trpc";
+
 const Page = () => {
+  void queryClient.prefetchQuery(
+    trpc.monitor.getType.queryOptions({ type: "ping" })
+  );
   return (
-    <div>
-      <h1>Ping</h1>
-    </div>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <PingView />
+    </HydrationBoundary>
   );
 };
 export default Page;

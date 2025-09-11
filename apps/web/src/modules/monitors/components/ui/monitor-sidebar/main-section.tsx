@@ -14,6 +14,7 @@ import {
   GlobeIcon,
   CircleGaugeIcon,
   RadioIcon,
+  CpuIcon,
 } from "lucide-react";
 
 import { usePathname } from "next/navigation";
@@ -32,6 +33,12 @@ const items = [
     title: "Ping",
     url: "/ping",
     icon: ActivityIcon,
+    auth: true,
+  },
+  {
+    title: "CPU Metrics",
+    url: "/cpu",
+    icon: CpuIcon,
     auth: true,
   },
   {
