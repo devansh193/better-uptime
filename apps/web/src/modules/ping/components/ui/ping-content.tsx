@@ -1,9 +1,9 @@
 "use client";
 import { MonitorAbsent } from "@/modules/monitors/components/ui/monitor-absent";
-import { trpc } from "@/utils/trpc";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
+import { trpc } from "@/utils/trpc";
+import { Suspense } from "react";
 
 export const PingContent = () => {
   return (

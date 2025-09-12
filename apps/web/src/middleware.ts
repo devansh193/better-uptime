@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { authProxy } from "./lib/auth-proxy";
+import { getServerSession } from "./lib/auth-server";
 
 export async function middleware(request: NextRequest) {
   const protectedRoutes = ["/monitors", "/dashboard", "/settings"];
@@ -9,9 +9,7 @@ export async function middleware(request: NextRequest) {
 
   if (isProtected) {
     try {
-      const session = await authProxy.api.getSession({
-        headers: request.headers,
-      });
+      const session = await getServerSession();
       if (!session) {
         const signinUrl = new URL("/sign-in", request.url);
         signinUrl.searchParams.set("from", request.nextUrl.pathname);

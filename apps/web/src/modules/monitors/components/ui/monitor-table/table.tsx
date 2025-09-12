@@ -47,6 +47,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { PAGE_SIZE } from "@/lib/const";
 
 type Monitor = {
   id: number;
@@ -139,8 +140,6 @@ const columns: ColumnDef<Monitor>[] = [
     ),
   },
 ];
-
-const PAGE_SIZE = 5;
 
 export const MonitorDataTable = ({ data }: { data: Monitor[] }) => {
   const [sorting, setSorting] = React.useState<SortingState>([]);

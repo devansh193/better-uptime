@@ -1,7 +1,7 @@
 import { createAuthClient } from "better-auth/client";
 
 const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000 ",
+  baseURL: process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000",
   fetchOptions: {
     credentials: "include",
   },
@@ -15,12 +15,6 @@ export const authProxy = {
         const session = await authClient.getSession({
           fetchOptions: { headers, credentials: "include" },
         });
-
-        if (session.error) {
-          console.error(`Failed to get session: ${session.error}`, session);
-          return null;
-        }
-
         return session.data;
       } catch (error) {
         console.error("Auth proxy error:", error);

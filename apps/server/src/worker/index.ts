@@ -1,6 +1,7 @@
+import { saveMonitorResult } from "@/repository/monitorResultRepo";
 import { requestHttp } from "@/service/http-monitor";
-import { requestPing } from "@/service/ping";
 import { requestPort } from "@/service/port-monitor";
+import { requestPing } from "@/service/ping";
 import { Worker, Job } from "bullmq";
 import IORedis from "ioredis";
 
@@ -9,7 +10,6 @@ const connection = new IORedis({
   lazyConnect: true,
 });
 
-// Handle Redis connection events
 connection.on("connect", () => {
   console.log("Worker: Connected to Redis");
 });
@@ -27,26 +27,26 @@ const worker = new Worker(
   async (job: Job) => {
     const { type, data } = job.data;
     console.log("Processing job:", { type, data, fullJobData: job.data });
-    let result = "";
+    let result: any = null;
     switch (type) {
       case "http":
         {
           console.log("HTTP monitor data:", data);
           const httpResult = await requestHttp(data);
-          result = httpResult ? JSON.stringify(httpResult) : "";
+          result = httpResult;
         }
         break;
       case "ping":
         {
           const pingRequest = await requestPing(data);
-          result = pingRequest ? JSON.stringify(pingRequest) : "";
+          result = pingRequest;
         }
         break;
       case "port":
         {
           const portRequest = await requestPort(data);
           console.log(portRequest);
-          result = portRequest ? JSON.stringify(portRequest) : "";
+          result = portRequest;
         }
         break;
       case "docker":
@@ -58,6 +58,16 @@ const worker = new Worker(
         console.log("Unknown monitor type.");
       }
     }
+    if (result) {
+      await saveMonitorResult({
+        type,
+        metadata: {
+          monitorId: data.monitorId ?? data.id,
+        },
+        timeStamp: new Date(),
+        result,
+      });
+    }
 
     console.log(`Processed ${type} monitor job: ${job.id}`);
     return result;
@@ -65,7 +75,6 @@ const worker = new Worker(
   { connection, concurrency: 10 }
 );
 
-// Handle worker events
 worker.on("completed", (job) => {
   console.log(`Job ${job.id} completed successfully`);
 });

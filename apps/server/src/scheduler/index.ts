@@ -1,4 +1,4 @@
-import type { MonitorJob } from "@/types";
+import type { MonitorJob } from "../types";
 import { Queue } from "bullmq";
 import IORedis from "ioredis";
 

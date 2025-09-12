@@ -1,8 +1,8 @@
 import { pingMonitorConfig } from "@/db/schema/ping-monitor-config";
 import { httpMonitorConfig } from "@/db/schema/http-monitor-config";
 import { portMonitorConfig } from "@/db/schema/port-monitor-config";
-import { createMonitorInput, type MonitorJob } from "@/types";
 import { protectedProcedure, router } from "@/lib/trpc";
+import { createMonitorInput } from "@/types";
 import { monitor } from "@/db/schema/monitor";
 import { addMonitorJob } from "@/scheduler";
 import { TRPCError } from "@trpc/server";

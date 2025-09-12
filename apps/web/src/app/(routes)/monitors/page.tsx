@@ -3,6 +3,8 @@ import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { queryClient, trpc } from "@/utils/trpc";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Monitors | Better Uptime",
   description: "Monitor your websites and APIs with Better Uptime.",

@@ -2,7 +2,10 @@ import type { portMonitor } from "@/db/schema/port-monitor-config";
 import { TRPCError } from "@trpc/server";
 import net from "net";
 
-export async function requestPort(config: portMonitor): Promise<{
+export async function requestPort(
+  config: portMonitor,
+  timeout: number = 5000
+): Promise<{
   host: string;
   port: number;
   isOpen: boolean;
@@ -19,8 +22,15 @@ export async function requestPort(config: portMonitor): Promise<{
     });
   }
 
-  const startTime = Date.now();
-  const timeout = 5000;
+  if (port < 1 || port > 65535) {
+    throw new TRPCError({
+      code: "BAD_REQUEST",
+      message: "Invalid port number. Must be 1–65535.",
+    });
+  }
+
+  const start = process.hrtime.bigint();
+  const getResponseTime = () => Number(process.hrtime.bigint() - start) / 1e6;
 
   return new Promise((resolve) => {
     const socket = new net.Socket();
@@ -39,14 +49,12 @@ export async function requestPort(config: portMonitor): Promise<{
       resolve(result);
     };
 
-    const getResponseTime = () => Date.now() - startTime;
-    const baseResult = { host, port };
-
     socket.setTimeout(timeout);
 
     socket.on("connect", () => {
       resolveOnce({
-        ...baseResult,
+        host,
+        port,
         isOpen: true,
         responseTime: getResponseTime(),
       });
@@ -54,16 +62,18 @@ export async function requestPort(config: portMonitor): Promise<{
 
     socket.on("timeout", () => {
       resolveOnce({
-        ...baseResult,
+        host,
+        port,
         isOpen: false,
-        responseTime: timeout,
-        error: "Connection timeout",
+        responseTime: getResponseTime(),
+        error: "Connection timed out",
       });
     });
 
     socket.on("error", (error) => {
       resolveOnce({
-        ...baseResult,
+        host,
+        port,
         isOpen: false,
         responseTime: getResponseTime(),
         error: error.message,

@@ -1,4 +1,3 @@
-import { authClient } from "@/lib/auth-client";
 import { SignInView } from "@/modules/auth/views/sign-in-view";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";

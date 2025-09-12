@@ -1,4 +1,4 @@
-import type { MonitorJob } from "@/types";
+import type { MonitorJob } from "../../types";
 
 export function createMonitorJob<T extends MonitorJob["type"]>(
   monitor: { name: string; intervalSeconds: number },

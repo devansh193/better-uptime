@@ -19,6 +19,7 @@
 	},
 	"dependencies": {},
 	"devDependencies": {
+		"tsconfig-paths": "^4.2.0",
 		"turbo": "^2.5.4"
 	},
 	"packageManager": "bun@1.2.16"
