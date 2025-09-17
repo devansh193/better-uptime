@@ -1,7 +1,6 @@
-import type { portMonitor } from "@/db/schema/port-monitor-config";
+import type { portMonitor } from "@better/server/schemas";
 import { TRPCError } from "@trpc/server";
 import net from "net";
-
 export async function requestPort(
   config: portMonitor,
   timeout: number = 5000

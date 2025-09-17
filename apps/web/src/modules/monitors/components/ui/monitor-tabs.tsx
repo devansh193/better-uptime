@@ -17,7 +17,10 @@ export const MonitorTabs = () => {
         <h1 className="text-xl text-neutral-400">Monitors</h1>
         <div className="relative w-75">
           <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Type to search" className="pl-8 w-full" />
+          <Input
+            placeholder="Type to search"
+            className="pl-8 w-full rounded-none"
+          />
         </div>
       </div>
       <MonitorDataTable data={typedMonitorData} />

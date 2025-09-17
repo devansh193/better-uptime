@@ -1,6 +1,5 @@
 import { MonitorView } from "@/modules/monitors/views/monitor-view";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
-import { queryClient, trpc } from "@/utils/trpc";
+import { serverTrpc } from "@/utils/trpc-server";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -11,12 +10,13 @@ export const metadata: Metadata = {
 };
 
 const Page = async () => {
-  void queryClient.prefetchQuery(trpc.monitor.getAll.queryOptions());
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <MonitorView />
-    </HydrationBoundary>
-  );
+  try {
+    await serverTrpc.monitor.getAll.query();
+  } catch (error) {
+    console.error("Server-side monitor fetch error:", error);
+    // Let the client handle the data fetching if server-side fails
+  }
+  return <MonitorView />;
 };
 
 export default Page;

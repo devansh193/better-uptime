@@ -1,5 +1,5 @@
-import type { httpMonitor } from "@/db/schema/http-monitor-config";
-import { payloadParse } from "@/utils/payload-parse";
+import type { httpMonitor } from "@better/server/schemas";
+import { payloadParse } from "../utils/payload-parse";
 import { TRPCError } from "@trpc/server";
 import https from "https";
 import got from "got";

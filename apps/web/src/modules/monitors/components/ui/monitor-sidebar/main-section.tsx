@@ -74,12 +74,13 @@ export const MainSection = () => {
   return (
     <SidebarGroup>
       <SidebarGroupContent>
-        <SidebarMenu>
+        <SidebarMenu className="gap-y-1">
           {items.map((item) => (
             <SidebarMenuItem key={item.url}>
               <SidebarMenuButton
                 tooltip={item.title}
                 asChild
+                className="!py-[18px]"
                 isActive={pathname === item.url}
                 onClick={(e) => {
                   if (!session && item.auth) {
@@ -90,7 +91,6 @@ export const MainSection = () => {
                     });
                   }
                 }}
-                className="hover:bg-muted w-full rounded-md px-3 py-2 transition"
               >
                 <Link
                   href={{ pathname: item.url }}

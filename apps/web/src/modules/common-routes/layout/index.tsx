@@ -16,12 +16,12 @@ export const RouteLayout = ({ children }: Props) => {
       }
     >
       <SidebarInset>
-        <div className="bg-sidebar w-full h-screen overflow-hidden fixed inset-0">
+        <div className="w-full h-screen overflow-hidden fixed inset-0 border-r">
           <div className="flex h-full">
             <div>
               <MonitorSidebar />
             </div>
-            <main className="bg-background flex-1 flex flex-col overflow-hidden">
+            <main className="bg-background flex-1 flex flex-col overflow-hidden border-l">
               <div className="flex-shrink-0">
                 <MonitorNavbar />
               </div>

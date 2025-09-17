@@ -1,15 +1,15 @@
-import { pingMonitorConfig } from "@/db/schema/ping-monitor-config";
-import { httpMonitorConfig } from "@/db/schema/http-monitor-config";
-import { portMonitorConfig } from "@/db/schema/port-monitor-config";
-import { protectedProcedure, router } from "@/lib/trpc";
-import { createMonitorInput } from "@/types";
-import { monitor } from "@/db/schema/monitor";
-import { addMonitorJob } from "@/scheduler";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
-import { db } from "@/db";
 import z from "zod";
 import { createMonitorJob } from "./create-monitor-job";
+import { protectedProcedure, router } from "@/trpc/trpc";
+import { db } from "@/db";
+import { monitor } from "@/db/schema/monitor";
+import { createMonitorInput } from "@/types";
+import { httpMonitorConfig } from "@/db/schema/http-monitor-config";
+import { pingMonitorConfig } from "@/db/schema/ping-monitor-config";
+import { portMonitorConfig } from "@/db/schema/port-monitor-config";
+import { addMonitorJob } from "@/scheduler";
 
 export const monitorRouter = router({
   getType: protectedProcedure
@@ -27,7 +27,7 @@ export const monitorRouter = router({
       })
     )
     .query(async ({ input, ctx }) => {
-      const { id: userId } = ctx.user;
+      const { id: userId } = ctx.session.user;
       const this_monitor = await db
         .select()
         .from(monitor)
@@ -46,7 +46,7 @@ export const monitorRouter = router({
       return this_monitor;
     }),
   getActive: protectedProcedure.query(async ({ ctx }) => {
-    const { id: userId } = ctx.user;
+    const { id: userId } = ctx.session.user;
     const activeMonitors = await db
       .select()
       .from(monitor)
@@ -62,7 +62,7 @@ export const monitorRouter = router({
   getOne: protectedProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ input, ctx }) => {
-      const { id: userId } = ctx.user;
+      const { id: userId } = ctx.session.user;
       const this_monitor = await db
         .select()
         .from(monitor)
@@ -76,7 +76,7 @@ export const monitorRouter = router({
       return this_monitor;
     }),
   getAll: protectedProcedure.query(async ({ ctx }) => {
-    const { id: userId } = ctx.user;
+    const { id: userId } = ctx.session.user;
     const all_monitors = await db
       .select()
       .from(monitor)
@@ -93,7 +93,7 @@ export const monitorRouter = router({
     .input(createMonitorInput)
     .mutation(async ({ ctx, input }) => {
       try {
-        const { id: userId } = ctx.user;
+        const { id: userId } = ctx.session.user;
         const [newMonitor] = await db
           .insert(monitor)
           .values({

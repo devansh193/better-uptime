@@ -5,7 +5,7 @@ export async function getServerSession() {
     const headersList = await headers();
     const response = await fetch(
       `${
-        process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3001"
+        process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000"
       }/api/auth/get-session`,
       {
         headers: {

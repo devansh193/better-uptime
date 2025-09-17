@@ -1,4 +1,4 @@
-import { mongo, initMongo } from "@/db/mongo";
+import { initMongo, mongo } from "../lib/mongo";
 
 interface MonitorResult {
   type: "http" | "ping" | "port" | "docker";

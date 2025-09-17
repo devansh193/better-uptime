@@ -1,26 +1,9 @@
-import { saveMonitorResult } from "@/repository/monitorResultRepo";
-import { requestHttp } from "@/service/http-monitor";
-import { requestPort } from "@/service/port-monitor";
-import { requestPing } from "@/service/ping";
+import { requestHttp } from "./service/http-monitor";
+import { requestPort } from "./service/port-monitor";
+import { requestPing } from "./service/ping";
+import { connection } from "./lib/redis";
 import { Worker, Job } from "bullmq";
-import IORedis from "ioredis";
-
-const connection = new IORedis({
-  maxRetriesPerRequest: null,
-  lazyConnect: true,
-});
-
-connection.on("connect", () => {
-  console.log("Worker: Connected to Redis");
-});
-
-connection.on("error", (error) => {
-  console.error("Worker: Redis connection error:", error.message);
-});
-
-connection.on("reconnecting", () => {
-  console.log("Worker: Reconnecting to Redis...");
-});
+import { saveMonitorResult } from "./repository/monitorResultRepo";
 
 const worker = new Worker(
   "monitor",

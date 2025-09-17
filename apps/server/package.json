@@ -1,5 +1,5 @@
 {
-  "name": "server",
+  "name": "@better/server",
   "main": "src/index.ts",
   "type": "module",
   "scripts": {
@@ -33,6 +33,11 @@
     "ping": "^0.4.4",
     "ws": "^8.18.3",
     "zod": "^4.0.2"
+  },
+  "exports": {
+    "./trpc": "./src/trpc/index.ts",
+    "./auth": "./src/lib/auth.ts",
+    "./schemas": "./src/lib/schemas.ts"
   },
   "devDependencies": {
     "tsdown": "^0.14.1",

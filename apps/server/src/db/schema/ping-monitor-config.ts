@@ -2,6 +2,7 @@ import { integer, pgTable, uuid, varchar } from "drizzle-orm/pg-core";
 import { monitor } from "./monitor";
 
 export const pingMonitorConfig = pgTable("ping_monitor_config", {
+  id: uuid("ping_config_id").primaryKey().defaultRandom(),
   monitorId: uuid("monitor_id")
     .notNull()
     .references(() => monitor.id, { onDelete: "cascade" }),

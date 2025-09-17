@@ -1,12 +1,4 @@
-import { createAuthClient } from "better-auth/client";
-
-const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000",
-  fetchOptions: {
-    credentials: "include",
-  },
-  plugins: [],
-});
+import { authClient } from "./auth-client";
 
 export const authProxy = {
   api: {

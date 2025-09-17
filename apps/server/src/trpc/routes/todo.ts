@@ -1,8 +1,8 @@
 import z from "zod";
-import { router, publicProcedure } from "../lib/trpc";
-import { todo } from "../db/schema/todo";
 import { eq } from "drizzle-orm";
-import { db } from "../db";
+import { publicProcedure, router } from "../trpc";
+import { db } from "@/db";
+import { todo } from "@/db/schema/todo";
 
 export const todoRouter = router({
   getAll: publicProcedure.query(async () => {

@@ -22,7 +22,7 @@ export const MonitorHeader = () => {
         </div>
         <div>
           <Link href={"/monitors/new"}>
-            <Button className="hover:cursor-pointer" size={"sm"}>
+            <Button className="hover:cursor-pointer rounded-none" size={"sm"}>
               Create monitor
             </Button>
           </Link>

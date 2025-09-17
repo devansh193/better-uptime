@@ -1,4 +1,4 @@
-import type { pingMonitor } from "@/db/schema/ping-monitor-config";
+import type { pingMonitor } from "@better/server/schemas";
 import { TRPCError } from "@trpc/server";
 import ping from "ping";
 

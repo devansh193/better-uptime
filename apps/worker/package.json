@@ -1,0 +1,20 @@
+{
+  "name": "@better/worker",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun src/index.ts",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@better/server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

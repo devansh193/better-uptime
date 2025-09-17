@@ -1,15 +1,12 @@
 import "dotenv/config";
 
-import { sessionMiddleware } from "./middleware";
 import { trpcServer } from "@hono/trpc-server";
 import { createContext } from "./lib/context";
-import { appRouter } from "./routers/index";
 import { logger } from "hono/logger";
+import { appRouter } from "@/trpc";
 import { auth } from "./lib/auth";
 import { cors } from "hono/cors";
-import "tsconfig-paths/register";
 import { Hono } from "hono";
-import "./worker";
 
 const app = new Hono();
 
@@ -43,7 +40,6 @@ app.on(["POST", "GET"], "/api/auth/**", async (c) => {
 
 app.use(
   "/trpc/*",
-  sessionMiddleware,
   trpcServer({
     router: appRouter,
     createContext: (_opts, context) => {
