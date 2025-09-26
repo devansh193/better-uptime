@@ -4,9 +4,10 @@ import { UserSection } from "./user-section";
 import { MainSection } from "./main-section";
 import Link from "next/link";
 import { Sidebar, SidebarContent, useSidebar } from "@/components/ui/sidebar";
+import React from "react";
 
 const NAME = "Better Uptime";
-export const MonitorSidebar = () => {
+export const MonitorSidebar = React.memo(() => {
   const { open } = useSidebar();
   return (
     <Sidebar className="z-40 border-none!" collapsible="icon">
@@ -33,4 +34,4 @@ export const MonitorSidebar = () => {
       </SidebarContent>
     </Sidebar>
   );
-};
+});

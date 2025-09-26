@@ -12,7 +12,7 @@ export async function getServerSession() {
           cookie: headersList.get("cookie") || "",
         },
         credentials: "include",
-        cache: "no-store", // Don't cache session requests
+        cache: "no-store",
       }
     );
 

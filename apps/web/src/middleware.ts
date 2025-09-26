@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getServerSession } from "./lib/auth-server";
 import { getSessionCookie } from "better-auth/cookies";
+
 export async function middleware(request: NextRequest) {
   const protectedRoutes = ["/monitors", "/dashboard", "/settings"];
   const isProtected = protectedRoutes.some((route) =>
