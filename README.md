@@ -2,6 +2,8 @@
 
 A comprehensive uptime monitoring system built with modern web technologies. Monitor your websites, APIs, servers, and infrastructure with real-time alerts and detailed analytics.
 
+<img width="8174" height="4493" alt="Untitled-2025-04-08-2109 excalidraw" src="https://github.com/user-attachments/assets/cb63a077-af94-4c8c-b83f-3c20cce4fd3d" />
+
 ## 🚀 Features
 
 ### 🔍 **Multi-Type Monitoring**
@@ -135,25 +137,6 @@ my-better-t-app/
 
    # MongoDB
    MONGODB_URI="mongodb://localhost:27017/better_uptime"
-   ```
-
-### **Database Setup**
-
-1. **Run database migrations**
-
-   ```bash
-   bun db:migrate
-   ```
-
-2. **Push schema to database**
-
-   ```bash
-   bun db:push
-   ```
-
-3. **Open database studio** (optional)
-   ```bash
-   bun db:studio
    ```
 
 ### **Development**
