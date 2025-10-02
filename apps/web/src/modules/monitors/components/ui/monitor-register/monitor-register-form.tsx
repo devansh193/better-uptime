@@ -26,24 +26,11 @@ export const MonitorRegisterForm = () => {
   const [intervalSeconds, setIntervalSeconds] = useState(300);
   const [alertThreshold, setAlertThreshold] = useState(5);
 
-  // HTTP specific fields
   const [url, setUrl] = useState("");
   const [ignoreTlsError, setIgnoreTlsError] = useState(false);
   const [jsonPath, setJsonPath] = useState("");
   const [expectedValue, setExpectedValue] = useState("");
   const [matchMethod, setMatchMethod] = useState("");
-
-  // Ping specific fields
-  const [hostname, setHostname] = useState("");
-  const [packetCount, setPacketCount] = useState(4);
-  const [timeoutSeconds, setTimeoutSeconds] = useState(5);
-  const [responseTimeThresholdMs, setResponseTimeThresholdMs] = useState(1000);
-  const [packetLossThresholdPercent, setPacketLossThresholdPercent] =
-    useState(25);
-
-  // Port specific fields
-  const [host, setHost] = useState("");
-  const [port, setPort] = useState(80);
 
   const createMutation = useMutation(
     trpc.monitor.create.mutationOptions({
@@ -51,7 +38,7 @@ export const MonitorRegisterForm = () => {
         toast.success("Monitor created successfully!");
         router.push("/monitors");
       },
-      onError: (error) => {
+      onError: (error: any) => {
         toast.error(error.message || "Failed to create monitor");
       },
     })
@@ -85,35 +72,6 @@ export const MonitorRegisterForm = () => {
           jsonPath: jsonPath.trim() || undefined,
           expectedValue: expectedValue.trim() || undefined,
           matchMethod: matchMethod.trim() || undefined,
-        };
-        break;
-      case "ping":
-        if (!hostname.trim()) {
-          toast.error("Hostname is required for Ping monitor");
-          return;
-        }
-        monitorData = {
-          ...monitorData,
-          hostname: hostname.trim(),
-          packetCount,
-          timeoutSeconds,
-          responseTimeThresholdMs,
-          packetLossThresholdPercent,
-        };
-        break;
-      case "port":
-        if (!host.trim()) {
-          toast.error("Host is required for Port monitor");
-          return;
-        }
-        if (port < 1 || port > 65535) {
-          toast.error("Port must be between 1 and 65535");
-          return;
-        }
-        monitorData = {
-          ...monitorData,
-          host: host.trim(),
-          port,
         };
         break;
     }
@@ -178,123 +136,6 @@ export const MonitorRegisterForm = () => {
             </div>
           </div>
         );
-      case "ping":
-        return (
-          <div className="flex flex-col gap-y-4">
-            <div className="flex flex-1 flex-col gap-y-2">
-              <Label htmlFor="hostname" className="text-md">
-                Hostname or IP Address *
-              </Label>
-              <Input
-                id="hostname"
-                placeholder="google.com or 8.8.8.8"
-                className="bg-input border-border font-mono"
-                value={hostname}
-                onChange={(e) => setHostname(e.target.value)}
-                required
-              />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-y-2">
-                <Label htmlFor="packet-count" className="text-md">
-                  Packet Count
-                </Label>
-                <Input
-                  id="packet-count"
-                  type="number"
-                  min="1"
-                  max="10"
-                  className="bg-input border-border"
-                  value={packetCount}
-                  onChange={(e) => setPacketCount(Number(e.target.value))}
-                />
-              </div>
-              <div className="flex flex-col gap-y-2">
-                <Label htmlFor="timeout" className="text-md">
-                  Timeout (seconds)
-                </Label>
-                <Input
-                  id="timeout"
-                  type="number"
-                  min="1"
-                  max="30"
-                  className="bg-input border-border"
-                  value={timeoutSeconds}
-                  onChange={(e) => setTimeoutSeconds(Number(e.target.value))}
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-y-2">
-                <Label htmlFor="response-time-threshold" className="text-md">
-                  Response Time Threshold (ms)
-                </Label>
-                <Input
-                  id="response-time-threshold"
-                  type="number"
-                  min="1"
-                  className="bg-input border-border"
-                  value={responseTimeThresholdMs}
-                  onChange={(e) =>
-                    setResponseTimeThresholdMs(Number(e.target.value))
-                  }
-                />
-              </div>
-              <div className="flex flex-col gap-y-2">
-                <Label htmlFor="packet-loss-threshold" className="text-md">
-                  Packet Loss Threshold (%)
-                </Label>
-                <Input
-                  id="packet-loss-threshold"
-                  type="number"
-                  min="0"
-                  max="100"
-                  className="bg-input border-border"
-                  value={packetLossThresholdPercent}
-                  onChange={(e) =>
-                    setPacketLossThresholdPercent(Number(e.target.value))
-                  }
-                />
-              </div>
-            </div>
-          </div>
-        );
-      case "port":
-        return (
-          <div className="flex flex-col gap-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-y-2">
-                <Label htmlFor="host" className="text-md">
-                  Host *
-                </Label>
-                <Input
-                  id="host"
-                  placeholder="example.com or 192.168.1.1"
-                  className="bg-input border-border font-mono"
-                  value={host}
-                  onChange={(e) => setHost(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="flex flex-col gap-y-2">
-                <Label htmlFor="port" className="text-md">
-                  Port *
-                </Label>
-                <Input
-                  id="port"
-                  type="number"
-                  min="1"
-                  max="65535"
-                  placeholder="80"
-                  className="bg-input border-border"
-                  value={port}
-                  onChange={(e) => setPort(Number(e.target.value))}
-                  required
-                />
-              </div>
-            </div>
-          </div>
-        );
       default:
         return null;
     }
@@ -345,8 +186,6 @@ export const MonitorRegisterForm = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="http">HTTP/HTTPS</SelectItem>
-                <SelectItem value="ping">Ping</SelectItem>
-                <SelectItem value="port">Port</SelectItem>
               </SelectContent>
             </Select>
           </div>

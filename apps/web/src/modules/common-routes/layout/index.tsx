@@ -1,4 +1,4 @@
-import { MonitorSidebar } from "../../monitors/components/ui/monitor-sidebar";
+import { MonitorSidebar } from "@/modules/monitors/components/ui/monitor-sidebar";
 import { MonitorNavbar } from "../../monitors/components/ui/monitor-navbar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 

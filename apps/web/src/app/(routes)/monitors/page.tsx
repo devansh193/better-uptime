@@ -14,7 +14,6 @@ const Page = async () => {
     await serverTrpc.monitor.getAll.query();
   } catch (error) {
     console.error("Server-side monitor fetch error:", error);
-    // Let the client handle the data fetching if server-side fails
   }
   return <MonitorView />;
 };

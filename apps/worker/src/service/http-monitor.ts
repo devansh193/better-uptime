@@ -24,7 +24,23 @@ export async function requestHttp(monitor: httpMonitor) {
           }
         : undefined,
     };
-    const response = await got(url, config);
+    const response = await got(url, {
+      ...config,
+      retry: {
+        limit: 3,
+        methods: ["GET"],
+        statusCodes: [408, 429, 500, 502, 503, 504],
+        errorCodes: ["ETIMEDOUT", "ECONNRESET", "EAI_AGAIN"],
+        calculateDelay: ({
+          attemptCount,
+          retryOptions,
+          error,
+          computedValue,
+        }) => {
+          return Math.min(1000 * 2 ** (attemptCount - 1), 10000);
+        },
+      },
+    });
     const payload = payloadParse(response);
     const httpResponse = {
       code: response.statusCode,

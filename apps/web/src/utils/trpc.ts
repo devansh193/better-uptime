@@ -1,7 +1,8 @@
+import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import { QueryCache, QueryClient } from "@tanstack/react-query";
 import { createTRPCClient, httpBatchLink } from "@trpc/client";
-import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
-import type { AppRouter } from "../../../server/src/routers/index";
+import type { AppRouter } from "@better/server/trpc";
+import superjson from "superjson";
 import { toast } from "sonner";
 
 export const queryClient = new QueryClient({
@@ -25,6 +26,7 @@ const trpcClient = createTRPCClient<AppRouter>({
       url: `${
         process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000"
       }/trpc`,
+      transformer: superjson,
       fetch(url, options) {
         return fetch(url, {
           ...options,

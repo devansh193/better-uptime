@@ -1,9 +1,9 @@
+import { saveMonitorResult } from "./repository/monitorResultRepo";
 import { requestHttp } from "./service/http-monitor";
 import { requestPort } from "./service/port-monitor";
 import { requestPing } from "./service/ping";
 import { connection } from "./lib/redis";
 import { Worker, Job } from "bullmq";
-import { saveMonitorResult } from "./repository/monitorResultRepo";
 
 const worker = new Worker(
   "monitor",

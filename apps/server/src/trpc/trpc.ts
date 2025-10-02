@@ -3,21 +3,20 @@ import type { Context } from "../lib/context";
 import { cache } from "react";
 import { auth } from "../lib/auth";
 import { headers } from "next/headers";
+import superjson from "superjson";
 
-export const t = initTRPC.context<Context>().create();
+export const t = initTRPC.context<Context>().create({ transformer: superjson });
 
 export const createTRPCContext = cache(async () => {
   let requestHeaders: Headers;
 
   try {
-    // Try to get headers from Next.js (for SSR)
     const nextHeaders = await headers();
     requestHeaders = new Headers();
     nextHeaders.forEach((value, key) => {
       requestHeaders.set(key, value);
     });
   } catch (error) {
-    // Fallback to empty headers if not in Next.js context
     requestHeaders = new Headers();
   }
 
